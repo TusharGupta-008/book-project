@@ -3,21 +3,30 @@ include 'db.php';
 
 $id = $_GET['id'];
 
+// STEP 1: Fetch existing data
 $result = $conn->query("SELECT * FROM books WHERE id=$id");
 $row = $result->fetch_assoc();
 
-if(isset($_POST['update'])) {
-    $name = $_POST['book_name'];
+$book_name = $row['book_name'];
+$author = $row['author'];
+$rating = $row['rating'];
+
+// STEP 2: Update logic
+if (isset($_POST['update'])) {
+    $book_name = $_POST['book_name'];
     $author = $_POST['author'];
     $rating = $_POST['rating'];
 
-    $conn->query("UPDATE books SET 
-        book_name='$name',
-        author='$author',
-        rating='$rating'
-        WHERE id=$id");
+    $sql = "UPDATE books SET 
+            book_name='$book_name',
+            author='$author',
+            rating='$rating'
+            WHERE id=$id";
 
-    header("Location: home.php");
+    if ($conn->query($sql)) {
+        header("Location: home.php");
+        exit();
+    }
 }
 ?>
 
