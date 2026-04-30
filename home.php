@@ -45,10 +45,11 @@ if (!isset($_SESSION['username'])) {
 
             <?php
             $result = $conn->query("SELECT * FROM books");
+            $count = 1;
 
             while($row = $result->fetch_assoc()) {
                 echo "<tr>
-                    <td>{$row['id']}</td>
+                    <td>".$count++."</td>
                     <td>{$row['book_name']}</td>
                     <td>{$row['author']}</td>
                     <td>{$row['rating']}</td>
